@@ -229,6 +229,138 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .stat-l{font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .vdiv{width:1px;height:40px;background:var(--border);align-self:center}
 
+/* ── ATHLETE CAROUSEL ── */
+.athlete-section{
+  position:relative;overflow:hidden;
+  background:#000;
+}
+.athlete-name-bg{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:2.5rem 1rem 0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,0) 100%);
+}
+.athlete-name-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,8vw,5.5rem);
+  letter-spacing:.04em;
+  color:white;
+  text-shadow:0 0 40px rgba(200,16,46,.6),0 2px 20px rgba(0,0,0,.8);
+  text-align:center;
+  line-height:1;
+}
+.athlete-name-title span{color:var(--red)}
+.athlete-role-tag{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  display:flex;justify-content:center;padding:1rem;
+}
+.athlete-role-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--red);border-radius:2rem;
+  padding:.35rem 1.1rem;font-size:.7rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:white;
+  box-shadow:0 4px 20px rgba(200,16,46,.5);
+}
+
+.carousel{
+  position:relative;width:100%;height:85svh;min-height:480px;max-height:900px;
+  overflow:hidden;
+}
+.carousel-track{
+  display:flex;height:100%;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+}
+.carousel-slide{
+  flex:0 0 100%;height:100%;position:relative;overflow:hidden;
+}
+.carousel-slide img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;
+  transition:transform 8s ease;
+  transform:scale(1.05);
+}
+.carousel-slide.active img{transform:scale(1)}
+.slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.7) 100%);
+}
+.slide-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2rem 1.5rem 5rem;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.slide-caption-label{
+  font-size:.65rem;font-weight:700;letter-spacing:.18em;
+  color:rgba(200,16,46,.9);text-transform:uppercase;margin-bottom:.3rem;
+}
+.slide-caption-text{
+  font-size:clamp(.85rem,2vw,1.1rem);font-weight:600;color:rgba(255,255,255,.9);
+}
+
+/* name overlaid in center */
+.carousel-name-center{
+  position:absolute;inset:0;z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;padding:2rem;
+  padding-top:5rem;
+}
+.cn-eyebrow{
+  font-size:.65rem;font-weight:700;letter-spacing:.2em;
+  color:rgba(200,16,46,.9);text-transform:uppercase;margin-bottom:.6rem;
+  background:rgba(0,0,0,.5);padding:.25rem .75rem;border-radius:2rem;
+}
+.cn-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,12vw,8rem);
+  line-height:.9;text-align:center;
+  color:white;
+  text-shadow:0 0 60px rgba(200,16,46,.7),0 4px 30px rgba(0,0,0,.9);
+  letter-spacing:.03em;
+}
+.cn-name .surname{color:var(--red)}
+.cn-unit{
+  margin-top:.75rem;
+  font-size:clamp(.75rem,2vw,1rem);
+  color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(0,0,0,.5);padding:.3rem .9rem;border-radius:2rem;
+}
+.cn-badge{
+  margin-top:1rem;
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(205,127,50,.2);border:1px solid rgba(205,127,50,.5);
+  border-radius:.5rem;padding:.5rem 1.25rem;
+  font-size:.85rem;font-weight:700;color:var(--bronze);
+}
+
+/* controls */
+.carousel-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  z-index:10;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.18);color:white;
+  width:3rem;height:3rem;border-radius:50%;
+  font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.carousel-btn:hover{background:var(--red);border-color:var(--red)}
+.carousel-prev{left:1rem}
+.carousel-next{right:1rem}
+.carousel-dots{
+  position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.5rem;z-index:10;
+}
+.carousel-dot{
+  width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);
+  cursor:pointer;transition:all .3s;border:none;
+}
+.carousel-dot.active{background:var(--red);width:40px}
+
+@media(max-width:600px){
+  .carousel{height:70svh}
+  .cn-name{font-size:3.5rem}
+  .carousel-btn{width:2.25rem;height:2.25rem;font-size:1.1rem}
+}
+
 footer{text-align:center;padding:1.75rem;border-top:1px solid var(--border);color:var(--muted);font-size:.78rem}
 footer strong{color:var(--fg)}
 
@@ -295,6 +427,96 @@ footer strong{color:var(--fg)}
   <div class="scroll-cue" aria-hidden="true">
     <span>scroll</span>
     <svg width="14" height="8" viewBox="0 0 14 8" fill="currentColor"><path d="M7 8L0 0h14z"/></svg>
+  </div>
+</section>
+
+<!-- ══════════════ GUILHERME KENJI — CARROSSEL ══════════════ -->
+<section class="athlete-section">
+  <div class="carousel" id="kenji-carousel">
+
+    <!-- Slide 1 — Retrato oficial -->
+    <div class="carousel-track" id="carousel-track">
+      <div class="carousel-slide active">
+        <img src="images/duo.jpg" alt="Guilherme Kenji — SP Skills #53">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">🏆 SP Skills #53 · CFP Mooca</div>
+          <div class="slide-caption-text">Pronto para representar a Mooca</div>
+        </div>
+      </div>
+
+      <!-- Slide 2 — Ação dia 1 (Dell monitors, VSCode + AWS) -->
+      <div class="carousel-slide">
+        <img src="images/compete1.jpg" alt="Guilherme Kenji em ação — AWS JAM" style="object-position:center center">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">☁️ AWS JAM em andamento</div>
+          <div class="slide-caption-text">VSCode + AWS Console · Dois monitores · Foco total</div>
+        </div>
+      </div>
+
+      <!-- Slide 3 — Ação com headphones Razer -->
+      <div class="carousel-slide">
+        <img src="images/kenji_action1.jpg" alt="Guilherme Kenji — concentração máxima" style="object-position:center center">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">⚡ Concentração máxima</div>
+          <div class="slide-caption-text">14 JAMs · 60 minutos · Sem margem para erro</div>
+        </div>
+      </div>
+
+      <!-- Slide 4 — Venue principal -->
+      <div class="carousel-slide">
+        <img src="images/kenji_action2.jpg" alt="Guilherme Kenji — venue principal SP Skills" style="object-position:center center">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">🏟️ Venue principal · Iracemápolis</div>
+          <div class="slide-caption-text">Sala oficial da competição — entre os melhores do estado</div>
+        </div>
+      </div>
+
+      <!-- Slide 5 — Competitor -->
+      <div class="carousel-slide">
+        <img src="images/competitor.jpg" alt="Guilherme Kenji — close de ação" style="object-position:center center">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">🥉 3º Lugar Geral · 93,77 pts</div>
+          <div class="slide-caption-text">O resultado de semanas de preparação intensa</div>
+        </div>
+      </div>
+
+      <!-- Slide 6 — Compete3 (com cartão GUILHERME) -->
+      <div class="carousel-slide">
+        <img src="images/compete3.jpg" alt="Guilherme Kenji — estação com nome" style="object-position:center center">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">📋 Estação oficial · Código Mooca</div>
+          <div class="slide-caption-text">Nome na placa, olhos na tela — representando com orgulho</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nome em destaque sobre o carrossel -->
+    <div class="carousel-name-center" aria-hidden="true">
+      <div class="cn-eyebrow">Competidor · CFP Mooca</div>
+      <div class="cn-name">GUILHERME<br><span class="surname">KENJI</span></div>
+      <div class="cn-unit">Computação em Nuvem · SP Skills #53</div>
+      <div class="cn-badge">🥉 3º Lugar · 93,77 pts</div>
+    </div>
+
+    <!-- Controles -->
+    <button class="carousel-btn carousel-prev" onclick="carMove(-1)" aria-label="Anterior">&#8592;</button>
+    <button class="carousel-btn carousel-next" onclick="carMove(1)" aria-label="Próximo">&#8594;</button>
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="carousel-dots">
+      <button class="carousel-dot active" onclick="carGo(0)"></button>
+      <button class="carousel-dot" onclick="carGo(1)"></button>
+      <button class="carousel-dot" onclick="carGo(2)"></button>
+      <button class="carousel-dot" onclick="carGo(3)"></button>
+      <button class="carousel-dot" onclick="carGo(4)"></button>
+      <button class="carousel-dot" onclick="carGo(5)"></button>
+    </div>
   </div>
 </section>
 
@@ -1007,6 +1229,44 @@ footer strong{color:var(--fg)}
 </div>
 
 <script>
+/* ── CAROUSEL ── */
+(function(){
+  var track = document.getElementById('carousel-track');
+  var dots = document.querySelectorAll('.carousel-dot');
+  var slides = document.querySelectorAll('.carousel-slide');
+  var cur = 0, total = slides.length, timer;
+
+  function go(n){
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = (n + total) % total;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+    track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+  }
+  window.carMove = function(d){ go(cur + d); resetTimer(); };
+  window.carGo   = function(n){ go(n); resetTimer(); };
+
+  function resetTimer(){
+    clearInterval(timer);
+    timer = setInterval(function(){ go(cur + 1); }, 5000);
+  }
+  resetTimer();
+
+  /* pause on hover */
+  var c = document.getElementById('kenji-carousel');
+  c.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  c.addEventListener('mouseleave', resetTimer);
+
+  /* touch/swipe */
+  var tx = 0;
+  c.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  c.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 40){ carMove(dx < 0 ? 1 : -1); }
+  }, {passive:true});
+})();
+
 function showDay(n,btn){
   document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===n));
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===n));
