@@ -258,11 +258,23 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .lb-x{position:fixed;top:1rem;right:1rem;background:rgba(255,255,255,.12);border:none;color:#fff;width:2.5rem;height:2.5rem;border-radius:50%;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
 /* ── FINAL CARD ── */
-.final-card-wrap{display:flex;justify-content:center;padding:3rem 1rem 4rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
+.final-card-wrap{
+  display:flex;align-items:center;justify-content:center;gap:2rem;
+  padding:3rem 2rem 4rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6));
+  flex-wrap:wrap;
+}
+.fc-photo{
+  flex:0 0 auto;width:clamp(220px,30vw,380px);
+  aspect-ratio:3/4;object-fit:cover;object-position:center 30%;
+  border-radius:1.25rem;
+  box-shadow:0 0 40px rgba(197,152,65,.15);
+  border:1px solid rgba(197,152,65,.2);
+}
 .final-card{
   border:1px solid rgba(197,152,65,.35);border-radius:1.25rem;
   background:rgba(10,10,10,.85);backdrop-filter:blur(8px);
-  padding:2.25rem 2.5rem 2rem;text-align:center;max-width:520px;width:100%;
+  padding:2.25rem 2.5rem 2rem;text-align:center;
+  flex:0 0 auto;width:clamp(280px,40vw,480px);
   box-shadow:0 0 40px rgba(197,152,65,.12),inset 0 1px 0 rgba(255,255,255,.04);
 }
 .fc-medal{font-size:2.4rem;line-height:1;margin-bottom:.5rem}
@@ -1287,6 +1299,7 @@ footer strong{color:var(--fg)}
 
 <!-- ══════════════ FINAL CARD ══════════════ -->
 <div class="final-card-wrap">
+  <img class="fc-photo" src="images/duo_banner.jpg" alt="Guilherme Kenji Fusuma e Prof. Johnny Braga de Oliveira — SP Skills #53">
   <div class="final-card">
     <div class="fc-medal">🥉</div>
     <div class="fc-place">3º LUGAR</div>
