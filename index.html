@@ -246,6 +246,32 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .lb img{max-width:92vw;max-height:92svh;object-fit:contain;border-radius:.5rem;cursor:default}
 .lb-x{position:fixed;top:1rem;right:1rem;background:rgba(255,255,255,.12);border:none;color:#fff;width:2.5rem;height:2.5rem;border-radius:50%;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
+/* ── FINAL CARD ── */
+.final-card-wrap{display:flex;justify-content:center;padding:3rem 1rem 4rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
+.final-card{
+  border:1px solid rgba(197,152,65,.35);border-radius:1.25rem;
+  background:rgba(10,10,10,.85);backdrop-filter:blur(8px);
+  padding:2.25rem 2.5rem 2rem;text-align:center;max-width:520px;width:100%;
+  box-shadow:0 0 40px rgba(197,152,65,.12),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.fc-medal{font-size:2.4rem;line-height:1;margin-bottom:.5rem}
+.fc-place{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,8vw,4.5rem);
+  color:#c59841;line-height:1;letter-spacing:.04em;
+}
+.fc-sub{font-size:.68rem;font-weight:700;letter-spacing:.22em;color:rgba(197,152,65,.7);text-transform:uppercase;margin-top:.25rem;margin-bottom:1.6rem}
+.fc-divider{width:100%;height:1px;background:rgba(197,152,65,.2);margin-bottom:1.5rem}
+.fc-school{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:.6rem}
+.fc-school-photo{width:48px;height:36px;object-fit:cover;object-position:center 25%;border-radius:4px;opacity:.85;flex-shrink:0}
+.fc-school-flag{width:28px;height:19px;border-radius:2px;overflow:hidden;flex-shrink:0}
+.fc-school-info{text-align:left}
+.fc-school-name{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.8);text-transform:uppercase}
+.fc-school-code{font-size:.6rem;font-weight:600;letter-spacing:.15em;color:rgba(197,152,65,.75);text-transform:uppercase;margin-top:.1rem}
+.fc-people{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem}
+.fc-person{text-align:center}
+.fc-role{font-size:.56rem;font-weight:700;letter-spacing:.2em;color:rgba(200,16,46,.85);text-transform:uppercase;margin-bottom:.2rem}
+.fc-name{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.75)}
+
 /* ── CLOSING ── */
 .closing{text-align:center;padding:5rem 1rem;background:linear-gradient(180deg,transparent,rgba(200,16,46,.05))}
 .closing-quote{font-size:clamp(1.1rem,3vw,1.6rem);font-weight:700;font-style:italic;max-width:660px;margin:0 auto 1.5rem;line-height:1.5}
@@ -1237,6 +1263,41 @@ footer strong{color:var(--fg)}
     <div class="stat"><div class="stat-n">168</div><div class="stat-l">JAMs Enfrentados</div></div>
     <div class="vdiv"></div>
     <div class="stat"><div class="stat-n">5</div><div class="stat-l">Dias em Iracemápolis</div></div>
+  </div>
+</div>
+
+<!-- ══════════════ FINAL CARD ══════════════ -->
+<div class="final-card-wrap">
+  <div class="final-card">
+    <div class="fc-medal">🥉</div>
+    <div class="fc-place">3º LUGAR</div>
+    <div class="fc-sub">Resultado Final · 93,77 pts</div>
+    <div class="fc-divider"></div>
+    <div class="fc-school">
+      <img class="fc-school-photo" src="images/escola_senai_mooca.jpg" alt="SENAI Mooca">
+      <div class="fc-school-flag">
+        <svg width="28" height="19" viewBox="0 0 56 38" xmlns="http://www.w3.org/2000/svg">
+          <rect width="56" height="38" fill="#003399"/>
+          <rect x="22" width="12" height="38" fill="white"/>
+          <rect y="13" width="56" height="12" fill="white"/>
+          <circle cx="28" cy="19" r="8" fill="#003399"/>
+        </svg>
+      </div>
+      <div class="fc-school-info">
+        <div class="fc-school-name">SENAI Mooca — Computação em Nuvem</div>
+        <div class="fc-school-code">CFP 1.03 · Mooca · SP Skills #53</div>
+      </div>
+    </div>
+    <div class="fc-people">
+      <div class="fc-person">
+        <div class="fc-role">Competidor</div>
+        <div class="fc-name">Guilherme Kenji Fusuma</div>
+      </div>
+      <div class="fc-person">
+        <div class="fc-role">Prof. Avaliador</div>
+        <div class="fc-name">Johnny Braga de Oliveira</div>
+      </div>
+    </div>
   </div>
 </div>
 
