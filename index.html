@@ -34,38 +34,31 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
   pointer-events:none;
 }
 
-/* school strip inside hero */
-.hero-school-strip{
-  display:flex;align-items:center;gap:1rem;
-  margin-top:2rem;
-  background:rgba(0,0,0,.55);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:.875rem;padding:.8rem 1.25rem;
-  backdrop-filter:blur(12px);
-  max-width:520px;text-align:left;
+/* hero bottom identity strip */
+.hero-identity{
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  margin-top:2.5rem;
 }
-.hero-school-visual{
-  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+.hero-id-school{
+  display:flex;align-items:center;gap:.7rem;
 }
-.hero-school-photo{
-  width:60px;height:44px;object-fit:cover;object-position:center 30%;
-  border-radius:6px;border:1px solid rgba(255,255,255,.12);
-  flex-shrink:0;
+.hero-id-school-photo{
+  width:48px;height:36px;object-fit:cover;object-position:center 25%;
+  border-radius:4px;opacity:.85;
 }
-.hero-school-flag-wrap{
-  display:flex;align-items:center;justify-content:center;
-  width:30px;height:22px;border-radius:3px;overflow:hidden;flex-shrink:0;
+.hero-id-school-flag{width:28px;height:19px;border-radius:2px;overflow:hidden;flex-shrink:0}
+.hero-id-school-name{
+  font-size:.75rem;font-weight:700;color:rgba(255,255,255,.75);
+  letter-spacing:.1em;text-transform:uppercase;
 }
-.hero-school-info{display:flex;flex-direction:column;gap:.15rem}
-.hero-school-name{
-  font-size:.8rem;font-weight:800;
-  color:white;letter-spacing:.06em;text-transform:uppercase;
+.hero-id-divider{width:40px;height:1px;background:rgba(255,255,255,.12)}
+.hero-id-names{
+  display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;
 }
-.hero-school-tag{
-  display:inline-flex;align-items:center;gap:.35rem;
-  font-size:.68rem;color:rgba(255,255,255,.55);
-}
-.hero-school-tag strong{color:rgba(200,16,46,.9)}
+.hero-id-person{text-align:center}
+.hero-id-role{font-size:.58rem;font-weight:700;letter-spacing:.18em;color:rgba(200,16,46,.8);text-transform:uppercase;margin-bottom:.1rem}
+.hero-id-name{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.65)}
+@media(max-width:480px){.hero-id-names{flex-direction:column;gap:.6rem}}
 .hero-bg53{
   position:absolute;right:-5%;top:50%;transform:translateY(-50%);
   font-family:'Bebas Neue',sans-serif;font-size:clamp(14rem,40vw,30rem);
@@ -74,12 +67,11 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 }
 .hero-content{position:relative;z-index:1;max-width:700px}
 .hero-eyebrow{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:var(--red-dim);border:1px solid var(--red-mid);
-  border-radius:2rem;padding:.35rem 1rem;
-  font-size:.75rem;font-weight:700;letter-spacing:.12em;
-  color:#ff6677;text-transform:uppercase;margin-bottom:1.75rem;
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.22em;
+  color:rgba(255,255,255,.45);text-transform:uppercase;margin-bottom:2rem;
 }
+.hero-eyebrow .dot{color:rgba(255,255,255,.2)}
 .hero h1{
   font-family:'Bebas Neue',sans-serif;
   font-size:clamp(2.5rem,10vw,6rem);line-height:.95;
@@ -417,37 +409,7 @@ footer strong{color:var(--fg)}
   <div class="hero-bg53" aria-hidden="true">#53</div>
   <div class="hero-content">
     <div class="hero-eyebrow">
-      <!-- Bandeira SP State (simplified) -->
-      <svg width="28" height="19" viewBox="0 0 90 60" style="border-radius:2px;flex-shrink:0" xmlns="http://www.w3.org/2000/svg" aria-label="SP">
-        <rect width="90" height="60" fill="#f5f5f5"/>
-        <polygon points="0,42 62,0 90,0 90,18 28,60 0,60" fill="#111"/>
-        <g transform="rotate(-33.7,45,30)" fill="white" font-family="Arial" font-weight="bold">
-          <text x="22" y="27" font-size="5.2" letter-spacing=".3">LUTA PELA LIBERDADE</text>
-        </g>
-      </svg>
-      São Paulo · Iracemápolis · Novembro 2026
-      <!-- Bandeira Iracemápolis -->
-      <svg width="28" height="19" viewBox="0 0 56 38" style="border-radius:2px;flex-shrink:0;margin-left:.25rem" xmlns="http://www.w3.org/2000/svg" aria-label="Iracemápolis">
-        <rect width="56" height="38" fill="#f5c518"/>
-        <!-- Cruz vermelha central -->
-        <rect x="22" width="12" height="38" fill="#cc0000"/>
-        <rect y="13" width="56" height="12" fill="#cc0000"/>
-        <!-- 4 engrenagens nos quadrantes -->
-        <circle cx="11" cy="6.5" r="4.5" fill="none" stroke="#cc0000" stroke-width="1.5"/>
-        <circle cx="11" cy="6.5" r="2" fill="#cc0000"/>
-        <circle cx="45" cy="6.5" r="4.5" fill="none" stroke="#cc0000" stroke-width="1.5"/>
-        <circle cx="45" cy="6.5" r="2" fill="#cc0000"/>
-        <circle cx="11" cy="31.5" r="4.5" fill="none" stroke="#cc0000" stroke-width="1.5"/>
-        <circle cx="11" cy="31.5" r="2" fill="#cc0000"/>
-        <circle cx="45" cy="31.5" r="4.5" fill="none" stroke="#cc0000" stroke-width="1.5"/>
-        <circle cx="45" cy="31.5" r="2" fill="#cc0000"/>
-        <!-- Mariposa central (simplificada) -->
-        <ellipse cx="28" cy="19" rx="4" ry="2.5" fill="white" opacity=".9" transform="rotate(-25,28,19)"/>
-        <ellipse cx="28" cy="19" rx="4" ry="2.5" fill="white" opacity=".9" transform="rotate(25,28,19)"/>
-        <ellipse cx="28" cy="17" rx="2.5" ry="1.5" fill="white" opacity=".8" transform="rotate(-45,28,17)"/>
-        <ellipse cx="28" cy="17" rx="2.5" ry="1.5" fill="white" opacity=".8" transform="rotate(45,28,17)"/>
-        <line x1="28" y1="15" x2="28" y2="22" stroke="#999" stroke-width=".8"/>
-      </svg>
+      São Paulo<span class="dot">·</span>Iracemápolis<span class="dot">·</span>Novembro 2026<span class="dot">·</span>Edição #53
     </div>
     <h1>SP Skills <span>#53</span><br>Computação<br>em Nuvem</h1>
     <p class="hero-sub">CFP Mooca · FIESP · SENAI</p>
@@ -459,28 +421,29 @@ footer strong{color:var(--fg)}
       </div>
     </div>
 
-    <!-- School strip: foto + bandeira + identidade -->
-    <div class="hero-school-strip">
-      <div class="hero-school-visual">
-        <img class="hero-school-photo" src="images/escola_senai_mooca.jpg" alt="Escola SENAI Mooca">
-        <div class="hero-school-flag-wrap">
-          <!-- Bandeira Mooca: Cruz Grega -->
-          <svg width="30" height="22" viewBox="0 0 56 38" xmlns="http://www.w3.org/2000/svg">
+    <!-- Identity strip: escola + nomes -->
+    <div class="hero-identity">
+      <div class="hero-id-school">
+        <img class="hero-id-school-photo" src="images/escola_senai_mooca.jpg" alt="Escola SENAI Mooca">
+        <div class="hero-id-school-flag">
+          <svg width="28" height="19" viewBox="0 0 56 38" xmlns="http://www.w3.org/2000/svg">
             <rect width="56" height="38" fill="#003399"/>
             <rect x="22" width="12" height="38" fill="white"/>
             <rect y="13" width="56" height="12" fill="white"/>
             <circle cx="28" cy="19" r="8" fill="#003399"/>
-            <text x="28" y="21.5" text-anchor="middle" font-family="Arial" font-size="4" font-weight="bold" fill="white">MCА</text>
           </svg>
         </div>
+        <span class="hero-id-school-name">SENAI Mooca — Computação em Nuvem</span>
       </div>
-      <div class="hero-school-info">
-        <div class="hero-school-name">Escola SENAI Mooca</div>
-        <div class="hero-school-tag">
-          <span>🎓 De aluno de <strong>T.I.</strong> a competidor</span>
+      <div class="hero-id-divider"></div>
+      <div class="hero-id-names">
+        <div class="hero-id-person">
+          <div class="hero-id-role">Competidor</div>
+          <div class="hero-id-name">Guilherme Kenji Fusuma</div>
         </div>
-        <div class="hero-school-tag">
-          <span>☁️ <strong>AWS</strong> no SP Skills #53</span>
+        <div class="hero-id-person">
+          <div class="hero-id-role">Prof. Avaliador</div>
+          <div class="hero-id-name">Johnny Braga de Oliveira</div>
         </div>
       </div>
     </div>
@@ -497,63 +460,63 @@ footer strong{color:var(--fg)}
 
     <!-- Slide 1 — Retrato oficial -->
     <div class="carousel-track" id="carousel-track">
-      <!-- Slide 1 — Retrato oficial com instrutor, banner #53 -->
+      <!-- Slide 1 — Cartão oficial: GUILHERME KENJI FUSUMA · SENAI MOOCA -->
       <div class="carousel-slide active">
-        <img src="images/duo.jpg" alt="Guilherme Kenji — SP Skills #53" style="object-position:30% 8%">
+        <img src="images/kenji_card.jpg" alt="Cartão oficial Guilherme Kenji Fusuma" style="object-position:center 35%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
-          <div class="slide-caption-label">🏆 SP Skills #53 · CFP Mooca</div>
-          <div class="slide-caption-text">Guilherme e o instrutor — prontos para representar a Mooca</div>
+          <div class="slide-caption-label">Credencial Oficial · SENAI Mooca 1.03</div>
+          <div class="slide-caption-text">Guilherme Kenji Fusuma · #53 Computação em Nuvem</div>
         </div>
       </div>
 
-      <!-- Slide 2 — Ação: VSCode + AWS Console (Dell monitors) -->
+      <!-- Slide 2 — Retrato com professor Johnny e banner #53 -->
       <div class="carousel-slide">
-        <img src="images/compete1.jpg" alt="Guilherme Kenji em ação — AWS JAM" style="object-position:55% 55%">
+        <img src="images/duo.jpg" alt="Guilherme Kenji Fusuma e Prof. Johnny Braga" style="object-position:30% 8%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
-          <div class="slide-caption-label">☁️ AWS JAM em andamento</div>
-          <div class="slide-caption-text">VSCode + AWS Console · Dois monitores · Foco total</div>
+          <div class="slide-caption-label">SP Skills #53 · Computação em Nuvem</div>
+          <div class="slide-caption-text">Guilherme Kenji Fusuma e Prof. Johnny Braga de Oliveira</div>
         </div>
       </div>
 
-      <!-- Slide 3 — Ação headphones (ângulo 45°, sala pequena) -->
+      <!-- Slide 3 — Vista frontal: foco no monitor, SP Skills jersey -->
       <div class="carousel-slide">
-        <img src="images/kenji_action1.jpg" alt="Guilherme Kenji — concentração máxima" style="object-position:35% 42%">
+        <img src="images/kenji_front.jpg" alt="Guilherme Kenji — foco no monitor" style="object-position:55% 22%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
-          <div class="slide-caption-label">⚡ Concentração máxima</div>
-          <div class="slide-caption-text">14 JAMs · 60 minutos · Sem margem para erro</div>
+          <div class="slide-caption-label">Estação de Competição · Sala Principal</div>
+          <div class="slide-caption-text">Leitura rápida do JAM — cada segundo conta</div>
         </div>
       </div>
 
-      <!-- Slide 4 — Venue principal (sala grande, Guilherme em destaque) -->
+      <!-- Slide 4 — Venue principal (sala grande, postura concentrada) -->
       <div class="carousel-slide">
-        <img src="images/kenji_action2.jpg" alt="Guilherme Kenji — venue principal SP Skills" style="object-position:48% 28%">
+        <img src="images/kenji_action2.jpg" alt="Guilherme Kenji — venue principal" style="object-position:52% 20%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
-          <div class="slide-caption-label">🏟️ Venue principal · Iracemápolis</div>
-          <div class="slide-caption-text">Sala oficial da competição — entre os melhores do estado</div>
+          <div class="slide-caption-label">Venue Oficial · Iracemápolis</div>
+          <div class="slide-caption-text">Sala com 14 JAMs ativos — 60 minutos no relógio</div>
         </div>
       </div>
 
-      <!-- Slide 5 — Competitor (vista lateral, Dell) -->
+      <!-- Slide 5 — Ação com VSCode + AWS Console nos dois monitores -->
       <div class="carousel-slide">
-        <img src="images/competitor.jpg" alt="Guilherme Kenji — close de ação" style="object-position:68% 32%">
+        <img src="images/compete1.jpg" alt="Guilherme Kenji — AWS JAM em ação" style="object-position:52% 48%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
-          <div class="slide-caption-label">🥉 3º Lugar Geral · 93,77 pts</div>
-          <div class="slide-caption-text">O resultado de semanas de preparação intensa</div>
+          <div class="slide-caption-label">AWS JAM · Dia 1 de Provas</div>
+          <div class="slide-caption-text">VSCode + AWS Console · Dois monitores Dell · Foco absoluto</div>
         </div>
       </div>
 
-      <!-- Slide 6 — Compete3 (estação com cartão do nome GUILHERME) -->
+      <!-- Slide 6 — Ação de costas, headphones Razer, primeiro dia -->
       <div class="carousel-slide">
-        <img src="images/compete3.jpg" alt="Guilherme Kenji — estação com nome" style="object-position:22% 32%">
+        <img src="images/kenji_action1.jpg" alt="Guilherme Kenji — concentração máxima" style="object-position:33% 36%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
-          <div class="slide-caption-label">📋 Estação oficial · Código Mooca</div>
-          <div class="slide-caption-text">Nome na placa, olhos na tela — representando com orgulho</div>
+          <div class="slide-caption-label">3º Lugar Geral · 93,77 pts</div>
+          <div class="slide-caption-text">De aluno de T.I. ao pódio do SP Skills</div>
         </div>
       </div>
     </div>
@@ -561,7 +524,7 @@ footer strong{color:var(--fg)}
     <!-- Nome em destaque sobre o carrossel -->
     <div class="carousel-name-center" aria-hidden="true">
       <div class="cn-eyebrow">Competidor · CFP Mooca</div>
-      <div class="cn-name">GUILHERME<br><span class="surname">KENJI</span></div>
+      <div class="cn-name">GUILHERME<br><span class="surname">KENJI FUSUMA</span></div>
       <div class="cn-unit">Computação em Nuvem · SP Skills #53</div>
       <div class="cn-badge">🥉 3º Lugar · 93,77 pts</div>
     </div>
@@ -678,10 +641,10 @@ footer strong{color:var(--fg)}
   <div class="team-grid">
 
     <div class="team-card">
-      <img class="team-img" src="images/competitor.jpg" alt="Guilherme Kenji — Competidor">
+      <img class="team-img" src="images/kenji_front.jpg" alt="Guilherme Kenji Fusuma — Competidor">
       <div class="team-body">
         <div class="team-role">Competidor</div>
-        <div class="team-name">Guilherme Kenji</div>
+        <div class="team-name">Guilherme Kenji Fusuma</div>
         <div class="team-unit">CFP Mooca · Computação em Nuvem</div>
         <div class="flag-row">
           <!-- Bandeira Mooca (Cruz Grega azul e branca) -->
@@ -699,11 +662,11 @@ footer strong{color:var(--fg)}
     </div>
 
     <div class="team-card">
-      <img class="team-img" src="images/duo.jpg" alt="Equipe Mooca">
+      <img class="team-img" src="images/johnny_prof.jpg" alt="Prof. Johnny Braga de Oliveira">
       <div class="team-body">
-        <div class="team-role">Equipe Técnica</div>
-        <div class="team-name">CFP Mooca</div>
-        <div class="team-unit">Centro de Formação Profissional · SENAI Mooca</div>
+        <div class="team-role">Prof. Avaliador</div>
+        <div class="team-name">Johnny Braga de Oliveira</div>
+        <div class="team-unit">CFP Mooca · Computação em Nuvem</div>
         <div class="flag-row">
           <svg width="32" height="21" viewBox="0 0 90 60" style="border-radius:2px;flex-shrink:0" xmlns="http://www.w3.org/2000/svg">
             <rect width="90" height="60" fill="#f5f5f5"/>
@@ -1232,28 +1195,28 @@ footer strong{color:var(--fg)}
   <div class="rule"></div>
   <div class="gallery">
     <div class="gitem tall" onclick="lb('images/duo.jpg')">
-      <img src="images/duo.jpg" alt="Guilherme Kenji e instrutor — CFP Mooca" loading="lazy">
+      <img src="images/duo.jpg" alt="Guilherme Kenji Fusuma e Prof. Johnny Braga — banner SP Skills #53" loading="lazy">
     </div>
-    <div class="gitem" onclick="lb('images/group.jpg')">
-      <img src="images/group.jpg" alt="Delegação completa SP Skills Computação em Nuvem" loading="lazy">
+    <div class="gitem" onclick="lb('images/room.jpg')">
+      <img src="images/room.jpg" alt="Sala de competição — SP Skills Iracemápolis" loading="lazy">
     </div>
-    <div class="gitem" onclick="lb('images/compete1.jpg')">
-      <img src="images/compete1.jpg" alt="Competição em andamento — AWS Console" loading="lazy">
+    <div class="gitem" onclick="lb('images/room2.jpg')">
+      <img src="images/room2.jpg" alt="Vista panorâmica — venue principal" loading="lazy">
     </div>
-    <div class="gitem tall" onclick="lb('images/competitor.jpg')">
-      <img src="images/competitor.jpg" alt="Guilherme Kenji concentrado na competição" loading="lazy">
+    <div class="gitem tall" onclick="lb('images/compete3.jpg')">
+      <img src="images/compete3.jpg" alt="Guilherme Kenji Fusuma — estação com credencial" loading="lazy">
     </div>
     <div class="gitem" onclick="lb('images/compete2.jpg')">
       <img src="images/compete2.jpg" alt="Guilherme no ambiente de competição" loading="lazy">
     </div>
-    <div class="gitem" onclick="lb('images/room.jpg')">
-      <img src="images/room.jpg" alt="Sala de competição — SP Skills" loading="lazy">
+    <div class="gitem" onclick="lb('images/group.jpg')">
+      <img src="images/group.jpg" alt="Delegação completa SP Skills Computação em Nuvem" loading="lazy">
     </div>
     <div class="gitem" onclick="lb('images/group2.jpg')">
-      <img src="images/group2.jpg" alt="Equipe reunida" loading="lazy">
+      <img src="images/group2.jpg" alt="Delegação reunida — SP Skills #53" loading="lazy">
     </div>
-    <div class="gitem" onclick="lb('images/compete3.jpg')">
-      <img src="images/compete3.jpg" alt="Momento da competição" loading="lazy">
+    <div class="gitem" onclick="lb('images/johnny_prof.jpg')">
+      <img src="images/johnny_prof.jpg" alt="Prof. Johnny Braga de Oliveira — sala de competição" loading="lazy">
     </div>
   </div>
 </div>
