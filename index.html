@@ -234,11 +234,22 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .rank-row.hi .rank-pts{color:var(--bronze)}
 
 /* ── GALLERY ── */
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.6rem}
-.gitem{border-radius:.5rem;overflow:hidden;cursor:pointer;position:relative}
-.gitem img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .3s}
-.gitem:hover img{transform:scale(1.04)}
-.gitem.tall img{height:280px}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:190px;
+  gap:.45rem;
+}
+.gitem{border-radius:.45rem;overflow:hidden;cursor:pointer;position:relative;background:var(--surface)}
+.gitem.tall{grid-row:span 2}
+.gitem.wide{grid-column:span 2}
+.gitem.feature{grid-column:span 2;grid-row:span 2}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.gitem:hover img{transform:scale(1.07)}
+.gitem::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45) 0%,transparent 55%);opacity:0;transition:opacity .3s}
+.gitem:hover::after{opacity:1}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px}}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.gitem.feature{grid-column:span 2;grid-row:span 2}}
 
 /* ── LIGHTBOX ── */
 .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center;padding:1rem;cursor:pointer}
@@ -1184,32 +1195,71 @@ footer strong{color:var(--fg)}
   <h2 class="section-title">Momentos da Competição</h2>
   <div class="rule"></div>
   <div class="gallery">
-    <div class="gitem tall" onclick="lb('images/action_face1.jpg')">
-      <img src="images/action_face1.jpg" alt="Guilherme Kenji Fusuma — foco nos monitores Dell" loading="lazy" style="object-position:center 20%">
+    <!-- Feature — rosto em destaque -->
+    <div class="gitem feature" onclick="lb('images/action_face1.jpg')">
+      <img src="images/action_face1.jpg" alt="Guilherme Kenji Fusuma — foco total" loading="lazy" style="object-position:center 15%">
     </div>
+    <!-- Col 3 tall -->
+    <div class="gitem tall" onclick="lb('images/action_face2.jpg')">
+      <img src="images/action_face2.jpg" alt="Guilherme — concentração máxima" loading="lazy" style="object-position:center 15%">
+    </div>
+    <!-- Col 4 empilhadas -->
     <div class="gitem" onclick="lb('images/card_desk.jpg')">
-      <img src="images/card_desk.jpg" alt="Credencial oficial — SENAI Mooca 1.03" loading="lazy" style="object-position:center 40%">
+      <img src="images/card_desk.jpg" alt="Credencial oficial SENAI Mooca 1.03" loading="lazy" style="object-position:center 42%">
     </div>
     <div class="gitem" onclick="lb('images/action_close1.jpg')">
-      <img src="images/action_close1.jpg" alt="Guilherme em ação — close lateral" loading="lazy" style="object-position:center 25%">
+      <img src="images/action_close1.jpg" alt="Close lateral — headphone e monitores" loading="lazy" style="object-position:center 20%">
     </div>
-    <div class="gitem tall" onclick="lb('images/action_face2.jpg')">
-      <img src="images/action_face2.jpg" alt="Guilherme Kenji — concentração máxima" loading="lazy" style="object-position:center 20%">
-    </div>
-    <div class="gitem" onclick="lb('images/action_wide.jpg')">
-      <img src="images/action_wide.jpg" alt="Guilherme — visão da sala de competição" loading="lazy" style="object-position:center 35%">
-    </div>
-    <div class="gitem" onclick="lb('images/room_wide1.jpg')">
-      <img src="images/room_wide1.jpg" alt="Sala de competição — SP Skills #53" loading="lazy" style="object-position:center 30%">
+
+    <!-- Linha 3: wide + 1x1 + 1x1 -->
+    <div class="gitem wide" onclick="lb('images/room_wide1.jpg')">
+      <img src="images/room_wide1.jpg" alt="Sala de competição SP Skills #53" loading="lazy" style="object-position:center 28%">
     </div>
     <div class="gitem" onclick="lb('images/action_side1.jpg')">
-      <img src="images/action_side1.jpg" alt="Guilherme — lateral com monitores Dell" loading="lazy" style="object-position:center 20%">
+      <img src="images/action_side1.jpg" alt="Guilherme lateral — AWS JAM" loading="lazy" style="object-position:center 18%">
     </div>
+    <div class="gitem" onclick="lb('images/kenji_front.jpg')">
+      <img src="images/kenji_front.jpg" alt="Guilherme — frente ao monitor" loading="lazy" style="object-position:center 18%">
+    </div>
+
+    <!-- Linha 4: 1x1 + wide + 1x1 -->
     <div class="gitem" onclick="lb('images/action_typing.jpg')">
-      <img src="images/action_typing.jpg" alt="Guilherme digitando — AWS JAM em andamento" loading="lazy" style="object-position:center 30%">
+      <img src="images/action_typing.jpg" alt="Mãos no teclado — sprint final do JAM" loading="lazy" style="object-position:center 28%">
     </div>
-    <div class="gitem" onclick="lb('images/room_wide2.jpg')">
-      <img src="images/room_wide2.jpg" alt="Venue principal — todos os competidores" loading="lazy" style="object-position:center 35%">
+    <div class="gitem wide" onclick="lb('images/action_wide.jpg')">
+      <img src="images/action_wide.jpg" alt="Vista traseira — sala de competição" loading="lazy" style="object-position:center 32%">
+    </div>
+    <div class="gitem" onclick="lb('images/compete3.jpg')">
+      <img src="images/compete3.jpg" alt="Estação com credencial Mooca" loading="lazy" style="object-position:22% 30%">
+    </div>
+
+    <!-- Linha 5: tall + wide + 1x1 -->
+    <div class="gitem tall" onclick="lb('images/johnny_prof.jpg')">
+      <img src="images/johnny_prof.jpg" alt="Prof. Johnny Braga de Oliveira — sala de competição" loading="lazy" style="object-position:center 15%">
+    </div>
+    <div class="gitem wide" onclick="lb('images/room_wide2.jpg')">
+      <img src="images/room_wide2.jpg" alt="Venue principal — todos os competidores" loading="lazy" style="object-position:center 32%">
+    </div>
+    <div class="gitem" onclick="lb('images/kenji_action1.jpg')">
+      <img src="images/kenji_action1.jpg" alt="Guilherme de costas — headphone" loading="lazy" style="object-position:35% 38%">
+    </div>
+    <!-- Linha 5b (continua tall do johnny) -->
+    <div class="gitem" onclick="lb('images/room.jpg')">
+      <img src="images/room.jpg" alt="Sala de competição Iracemápolis" loading="lazy" style="object-position:center 35%">
+    </div>
+    <div class="gitem" onclick="lb('images/compete2.jpg')">
+      <img src="images/compete2.jpg" alt="Guilherme no ambiente de competição" loading="lazy" style="object-position:center 28%">
+    </div>
+
+    <!-- Linha 6: group wide + extras -->
+    <div class="gitem wide" onclick="lb('images/group.jpg')">
+      <img src="images/group.jpg" alt="Delegação completa SP Skills Computação em Nuvem" loading="lazy" style="object-position:center 30%">
+    </div>
+    <div class="gitem" onclick="lb('images/group2.jpg')">
+      <img src="images/group2.jpg" alt="Delegação reunida SP Skills #53" loading="lazy" style="object-position:center 30%">
+    </div>
+    <div class="gitem" onclick="lb('images/room2.jpg')">
+      <img src="images/room2.jpg" alt="Vista panorâmica venue principal" loading="lazy" style="object-position:center 32%">
     </div>
   </div>
 </div>
