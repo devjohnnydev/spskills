@@ -325,12 +325,12 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
   font-size:clamp(.85rem,2vw,1.1rem);font-weight:600;color:rgba(255,255,255,.9);
 }
 
-/* name overlaid in center */
+/* name overlaid — topo, sem sobreposição com a legenda inferior */
 .carousel-name-center{
-  position:absolute;inset:0;z-index:4;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  pointer-events:none;padding:2rem;
-  padding-top:5rem;
+  position:absolute;top:0;left:0;right:0;z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  pointer-events:none;padding:0 2rem;
+  padding-top:3rem;
 }
 .cn-eyebrow{
   font-size:.65rem;font-weight:700;letter-spacing:.2em;
@@ -460,23 +460,23 @@ footer strong{color:var(--fg)}
 
     <!-- Slide 1 — Retrato oficial -->
     <div class="carousel-track" id="carousel-track">
-      <!-- Slide 1 — Cartão oficial: GUILHERME KENJI FUSUMA · SENAI MOOCA -->
+      <!-- Slide 1 — Retrato com professor Johnny e banner #53 -->
       <div class="carousel-slide active">
-        <img src="images/kenji_card.jpg" alt="Cartão oficial Guilherme Kenji Fusuma" style="object-position:center 35%">
-        <div class="slide-overlay"></div>
-        <div class="slide-caption">
-          <div class="slide-caption-label">Credencial Oficial · SENAI Mooca 1.03</div>
-          <div class="slide-caption-text">Guilherme Kenji Fusuma · #53 Computação em Nuvem</div>
-        </div>
-      </div>
-
-      <!-- Slide 2 — Retrato com professor Johnny e banner #53 -->
-      <div class="carousel-slide">
         <img src="images/duo.jpg" alt="Guilherme Kenji Fusuma e Prof. Johnny Braga" style="object-position:30% 8%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">SP Skills #53 · Computação em Nuvem</div>
           <div class="slide-caption-text">Guilherme Kenji Fusuma e Prof. Johnny Braga de Oliveira</div>
+        </div>
+      </div>
+
+      <!-- Slide 2 — Estação com credencial SENAI Mooca 1.03 -->
+      <div class="carousel-slide">
+        <img src="images/compete3.jpg" alt="Guilherme Kenji — estação com credencial" style="object-position:22% 32%">
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-label">Credencial Oficial · SENAI Mooca 1.03</div>
+          <div class="slide-caption-text">Estação de competição — representando CFP Mooca</div>
         </div>
       </div>
 
@@ -521,12 +521,10 @@ footer strong{color:var(--fg)}
       </div>
     </div>
 
-    <!-- Nome em destaque sobre o carrossel -->
+    <!-- Nome em destaque sobre o carrossel — posicionado no topo -->
     <div class="carousel-name-center" aria-hidden="true">
       <div class="cn-eyebrow">Competidor · CFP Mooca</div>
       <div class="cn-name">GUILHERME<br><span class="surname">KENJI FUSUMA</span></div>
-      <div class="cn-unit">Computação em Nuvem · SP Skills #53</div>
-      <div class="cn-badge">🥉 3º Lugar · 93,77 pts</div>
     </div>
 
     <!-- Controles -->
