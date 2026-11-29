@@ -24,13 +24,48 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
   min-height:100svh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   text-align:center;position:relative;overflow:hidden;padding:2rem;
-  background:linear-gradient(160deg,#0a0a0a 55%,#1a0409 100%);
+  background:
+    linear-gradient(160deg,rgba(0,0,0,.82) 0%,rgba(26,4,9,.94) 100%),
+    url('images/escola_senai_mooca.jpg') center 35% / cover no-repeat;
 }
 .hero::before{
   content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,16,46,.03) 40px,rgba(200,16,46,.03) 41px);
+  background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,16,46,.025) 40px,rgba(200,16,46,.025) 41px);
   pointer-events:none;
 }
+
+/* school strip inside hero */
+.hero-school-strip{
+  display:flex;align-items:center;gap:1rem;
+  margin-top:2rem;
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:.875rem;padding:.8rem 1.25rem;
+  backdrop-filter:blur(12px);
+  max-width:520px;text-align:left;
+}
+.hero-school-visual{
+  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.hero-school-photo{
+  width:60px;height:44px;object-fit:cover;object-position:center 30%;
+  border-radius:6px;border:1px solid rgba(255,255,255,.12);
+  flex-shrink:0;
+}
+.hero-school-flag-wrap{
+  display:flex;align-items:center;justify-content:center;
+  width:30px;height:22px;border-radius:3px;overflow:hidden;flex-shrink:0;
+}
+.hero-school-info{display:flex;flex-direction:column;gap:.15rem}
+.hero-school-name{
+  font-size:.8rem;font-weight:800;
+  color:white;letter-spacing:.06em;text-transform:uppercase;
+}
+.hero-school-tag{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.68rem;color:rgba(255,255,255,.55);
+}
+.hero-school-tag strong{color:rgba(200,16,46,.9)}
 .hero-bg53{
   position:absolute;right:-5%;top:50%;transform:translateY(-50%);
   font-family:'Bebas Neue',sans-serif;font-size:clamp(14rem,40vw,30rem);
@@ -423,6 +458,32 @@ footer strong{color:var(--fg)}
         <div class="medal-label">Resultado Final · 93,77 pts</div>
       </div>
     </div>
+
+    <!-- School strip: foto + bandeira + identidade -->
+    <div class="hero-school-strip">
+      <div class="hero-school-visual">
+        <img class="hero-school-photo" src="images/escola_senai_mooca.jpg" alt="Escola SENAI Mooca">
+        <div class="hero-school-flag-wrap">
+          <!-- Bandeira Mooca: Cruz Grega -->
+          <svg width="30" height="22" viewBox="0 0 56 38" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="38" fill="#003399"/>
+            <rect x="22" width="12" height="38" fill="white"/>
+            <rect y="13" width="56" height="12" fill="white"/>
+            <circle cx="28" cy="19" r="8" fill="#003399"/>
+            <text x="28" y="21.5" text-anchor="middle" font-family="Arial" font-size="4" font-weight="bold" fill="white">MCА</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-school-info">
+        <div class="hero-school-name">Escola SENAI Mooca</div>
+        <div class="hero-school-tag">
+          <span>🎓 De aluno de <strong>T.I.</strong> a competidor</span>
+        </div>
+        <div class="hero-school-tag">
+          <span>☁️ <strong>AWS</strong> no SP Skills #53</span>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="scroll-cue" aria-hidden="true">
     <span>scroll</span>
@@ -436,18 +497,19 @@ footer strong{color:var(--fg)}
 
     <!-- Slide 1 — Retrato oficial -->
     <div class="carousel-track" id="carousel-track">
+      <!-- Slide 1 — Retrato oficial com instrutor, banner #53 -->
       <div class="carousel-slide active">
-        <img src="images/duo.jpg" alt="Guilherme Kenji — SP Skills #53">
+        <img src="images/duo.jpg" alt="Guilherme Kenji — SP Skills #53" style="object-position:30% 8%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">🏆 SP Skills #53 · CFP Mooca</div>
-          <div class="slide-caption-text">Pronto para representar a Mooca</div>
+          <div class="slide-caption-text">Guilherme e o instrutor — prontos para representar a Mooca</div>
         </div>
       </div>
 
-      <!-- Slide 2 — Ação dia 1 (Dell monitors, VSCode + AWS) -->
+      <!-- Slide 2 — Ação: VSCode + AWS Console (Dell monitors) -->
       <div class="carousel-slide">
-        <img src="images/compete1.jpg" alt="Guilherme Kenji em ação — AWS JAM" style="object-position:center center">
+        <img src="images/compete1.jpg" alt="Guilherme Kenji em ação — AWS JAM" style="object-position:55% 55%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">☁️ AWS JAM em andamento</div>
@@ -455,9 +517,9 @@ footer strong{color:var(--fg)}
         </div>
       </div>
 
-      <!-- Slide 3 — Ação com headphones Razer -->
+      <!-- Slide 3 — Ação headphones (ângulo 45°, sala pequena) -->
       <div class="carousel-slide">
-        <img src="images/kenji_action1.jpg" alt="Guilherme Kenji — concentração máxima" style="object-position:center center">
+        <img src="images/kenji_action1.jpg" alt="Guilherme Kenji — concentração máxima" style="object-position:35% 42%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">⚡ Concentração máxima</div>
@@ -465,9 +527,9 @@ footer strong{color:var(--fg)}
         </div>
       </div>
 
-      <!-- Slide 4 — Venue principal -->
+      <!-- Slide 4 — Venue principal (sala grande, Guilherme em destaque) -->
       <div class="carousel-slide">
-        <img src="images/kenji_action2.jpg" alt="Guilherme Kenji — venue principal SP Skills" style="object-position:center center">
+        <img src="images/kenji_action2.jpg" alt="Guilherme Kenji — venue principal SP Skills" style="object-position:48% 28%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">🏟️ Venue principal · Iracemápolis</div>
@@ -475,9 +537,9 @@ footer strong{color:var(--fg)}
         </div>
       </div>
 
-      <!-- Slide 5 — Competitor -->
+      <!-- Slide 5 — Competitor (vista lateral, Dell) -->
       <div class="carousel-slide">
-        <img src="images/competitor.jpg" alt="Guilherme Kenji — close de ação" style="object-position:center center">
+        <img src="images/competitor.jpg" alt="Guilherme Kenji — close de ação" style="object-position:68% 32%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">🥉 3º Lugar Geral · 93,77 pts</div>
@@ -485,9 +547,9 @@ footer strong{color:var(--fg)}
         </div>
       </div>
 
-      <!-- Slide 6 — Compete3 (com cartão GUILHERME) -->
+      <!-- Slide 6 — Compete3 (estação com cartão do nome GUILHERME) -->
       <div class="carousel-slide">
-        <img src="images/compete3.jpg" alt="Guilherme Kenji — estação com nome" style="object-position:center center">
+        <img src="images/compete3.jpg" alt="Guilherme Kenji — estação com nome" style="object-position:22% 32%">
         <div class="slide-overlay"></div>
         <div class="slide-caption">
           <div class="slide-caption-label">📋 Estação oficial · Código Mooca</div>
