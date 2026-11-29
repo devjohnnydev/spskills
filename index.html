@@ -177,35 +177,42 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .tab.on,.tab:hover{background:var(--red);border-color:var(--red);color:#fff}
 .panel{display:none}.panel.on{display:block}
 
-.day-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
-.day-meta h3{font-weight:700;margin-bottom:.2rem}
-.day-meta p{font-size:.8rem;color:var(--muted)}
-.day-schedule{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
-.ds-tag{font-size:.65rem;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .45rem;color:var(--muted)}
-.ds-tag.am{border-color:rgba(245,197,24,.25);color:rgba(245,197,24,.8)}
-.ds-tag.pm{border-color:rgba(176,183,195,.25);color:rgba(176,183,195,.8)}
-.day-score-label{font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:right}
-.day-score-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red);line-height:1;text-align:right}
+/* Day header */
+.day-hdr{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem}
+.day-meta h3{font-weight:700;font-size:.95rem;margin-bottom:.15rem}
+.day-meta p{font-size:.75rem;color:var(--muted);margin-bottom:.35rem}
+.day-schedule{display:flex;gap:.35rem;flex-wrap:wrap}
+.ds-tag{font-size:.62rem;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:.3rem;padding:.15rem .45rem;color:var(--muted)}
+.ds-tag.am{border-color:rgba(245,197,24,.2);color:rgba(245,197,24,.8)}
+.ds-tag.pm{border-color:rgba(176,183,195,.2);color:rgba(176,183,195,.8)}
+.day-score-label{font-size:.6rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;text-align:right;margin-bottom:.1rem}
+.day-score-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--red);line-height:1;text-align:right}
 
-.provas{display:flex;flex-direction:column;gap:1rem}
-.prova{background:var(--surface);border:1px solid var(--border);border-radius:.75rem;padding:1.1rem 1.25rem}
-.prova-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;flex-wrap:wrap;gap:.5rem}
-.prova-name{font-weight:700;font-size:.9rem}
-.prova-time{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:.25rem}
-.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .7rem;border-radius:2rem;font-size:.75rem;font-weight:700}
-.b1{background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.35);color:var(--gold)}
-.b2{background:rgba(176,183,195,.12);border:1px solid rgba(176,183,195,.3);color:var(--silver)}
-.b3{background:rgba(205,127,50,.15);border:1px solid rgba(205,127,50,.35);color:var(--bronze)}
-.bx{background:rgba(136,136,136,.08);border:1px solid var(--border);color:var(--muted)}
-.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.45rem}
-.score-row{padding:.45rem .65rem;border-radius:.4rem;font-size:.8rem;min-width:0}
-.score-row.hl{background:var(--red-dim);border:1px solid var(--red-mid)}
-.score-row.ot{background:rgba(255,255,255,.025);border:1px solid var(--border)}
-.sc-city{font-size:.65rem;color:var(--muted);margin-bottom:.1rem;display:flex;align-items:center;gap:.35rem}
+/* Provas */
+.provas{display:flex;flex-direction:column;gap:.6rem}
+.prova{background:var(--surface);border:1px solid var(--border);border-left:3px solid rgba(255,255,255,.1);border-radius:.75rem;padding:.9rem 1.1rem .9rem 1.2rem;transition:border-color .2s}
+.prova.p1{border-left-color:#c59841}
+.prova.p2{border-left-color:#9ba3af}
+.prova.p3{border-left-color:#cd7f32}
+.prova-hdr{display:flex;align-items:center;gap:.55rem;margin-bottom:.6rem;flex-wrap:wrap}
+.prova-num{font-weight:700;font-size:.9rem}
+.prova-dot{color:rgba(255,255,255,.18)}
+.prova-time-tag{font-size:.68rem;color:var(--muted)}
+.badge{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;padding:.18rem .65rem;border-radius:2rem;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.b1{background:rgba(197,152,65,.15);border:1px solid rgba(197,152,65,.4);color:#c59841}
+.b2{background:rgba(176,183,195,.1);border:1px solid rgba(176,183,195,.3);color:#9ba3af}
+.b3{background:rgba(205,127,50,.12);border:1px solid rgba(205,127,50,.35);color:#cd7f32}
+.bx{background:rgba(136,136,136,.07);border:1px solid var(--border);color:var(--muted)}
+.scores{display:flex;flex-wrap:wrap;gap:.35rem}
+.score-row{display:flex;align-items:center;gap:.5rem;padding:.3rem .65rem;border-radius:.4rem;font-size:.78rem}
+.score-row.hl{background:rgba(200,16,46,.12);border:1px solid rgba(200,16,46,.28)}
+.score-row.ot{background:rgba(255,255,255,.03);border:1px solid var(--border)}
+.sc-city{color:var(--muted);font-size:.7rem}
+.score-row.hl .sc-city{color:rgba(255,120,120,.85);font-weight:600}
 .sc-pts{font-weight:700}
-.score-row.hl .sc-pts{color:#ff5577}
-.prova-note{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);font-style:italic}
-.period-sep{font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:1.25rem 0 .5rem;display:flex;align-items:center;gap:.5rem}
+.score-row.hl .sc-pts{color:#ff6688}
+.prova-note{margin-top:.65rem;padding:.5rem .7rem;border-radius:.4rem;background:rgba(255,255,255,.025);font-size:.74rem;color:var(--muted);font-style:italic;border-left:2px solid rgba(255,255,255,.07)}
+.period-sep{font-size:.62rem;font-weight:700;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:.5rem;margin:.65rem 0 .2rem}
 .period-sep::after{content:'';flex:1;height:1px;background:var(--border)}
 
 /* ── RANKING ── */
@@ -448,10 +455,64 @@ footer strong{color:var(--fg)}
   .rank-row{grid-template-columns:40px 1fr auto}
   .city-flag{width:22px;height:15px}
   .format-row{grid-template-columns:1fr;gap:.25rem}
+  .wrap{padding:3rem 0}
+  .final-card-wrap{flex-direction:column;padding:2rem 1rem 3rem}
+  .fc-photo{width:100%;max-width:100%;aspect-ratio:16/9;object-position:center 25%}
+  .final-card{width:100%}
+  .provas .scores{flex-direction:column}
+  .score-row{width:100%}
+  .day-hdr{flex-direction:column;align-items:flex-start}
+  .team-grid{grid-template-columns:1fr}
 }
+@media(max-width:480px){
+  .tabs{flex-direction:column}
+  .tab{text-align:left}
+  .prova-hdr{flex-wrap:wrap;row-gap:.3rem}
+  .badge{margin-left:0;order:3}
+  .jam-grid{grid-template-columns:1fr}
+}
+
+/* ── LIGHT MODE ── */
+body.light{
+  --bg:#f2f2f7;--surface:#ffffff;--border:#d8d8e8;
+  --fg:#111118;--muted:#666;
+  --red-dim:rgba(200,16,46,.08);--red-mid:rgba(200,16,46,.25);
+  color-scheme:light;
+}
+body.light html,body.light{background:var(--bg);color:var(--fg)}
+body.light .alt-bg{background:linear-gradient(180deg,#e8e8f2 0%,#f2f2f7 100%)}
+body.light .hero{background:
+  linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.72) 100%),
+  url('images/escola_senai_facade.jpg') center 40%/cover no-repeat}
+body.light .team-card,body.light .jam-card,body.light .format-box,
+body.light .rank-table,body.light .prova,body.light .day-hdr{
+  background:var(--surface);border-color:var(--border);
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+body.light .tab{color:#555;border-color:var(--border)}
+body.light .tab.on,body.light .tab:hover{background:var(--red);border-color:var(--red);color:#fff}
+body.light .score-row.ot{background:rgba(0,0,0,.03)}
+body.light .score-row.hl{background:rgba(200,16,46,.07)}
+body.light .prova-note{background:rgba(0,0,0,.03);border-left-color:rgba(0,0,0,.12)}
+body.light footer{border-top-color:var(--border)}
+body.light .period-sep{color:#888}
+body.light .period-sep::after{background:var(--border)}
+
+/* ── THEME TOGGLE ── */
+.theme-btn{
+  position:fixed;top:1rem;right:1rem;z-index:999;
+  width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--fg);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);transition:all .25s;
+}
+.theme-btn:hover{transform:scale(1.1)}
+body.light .theme-btn{box-shadow:0 2px 12px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
+
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar claro/escuro">🌙</button>
 
 <!-- ══════════════ HERO ══════════════ -->
 <section class="hero">
@@ -817,10 +878,11 @@ footer strong{color:var(--fg)}
     <div class="provas">
       <span class="period-sep">☀️ Manhã</span>
 
-      <div class="prova">
+      <div class="prova p2">
         <div class="prova-hdr">
-          <span class="prova-name">1ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">1ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b2">2º Lugar</span>
         </div>
         <div class="scores">
@@ -830,10 +892,11 @@ footer strong{color:var(--fg)}
         <div class="prova-note">Início forte! Guilherme ficou apenas 5 pontos atrás do 1º lugar — praticamente gabaritou os JAMs da manhã.</div>
       </div>
 
-      <div class="prova">
+      <div class="prova p1">
         <div class="prova-hdr">
-          <span class="prova-name">2ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">2ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b1">1º Lugar 🏆</span>
         </div>
         <div class="scores">
@@ -847,8 +910,9 @@ footer strong{color:var(--fg)}
 
       <div class="prova">
         <div class="prova-hdr">
-          <span class="prova-name">3ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">3ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge bx">4º Lugar</span>
         </div>
         <div class="scores">
@@ -860,10 +924,11 @@ footer strong{color:var(--fg)}
         <div class="prova-note">Guilherme se atrapalhou em um JAM difícil, perdeu tempo e ficou nervoso — impactou o resultado. Mooca caiu para 2º no geral.</div>
       </div>
 
-      <div class="prova">
+      <div class="prova p2">
         <div class="prova-hdr">
-          <span class="prova-name">4ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">4ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b2">2º Lugar</span>
         </div>
         <div class="scores">
@@ -894,8 +959,9 @@ footer strong{color:var(--fg)}
 
       <div class="prova">
         <div class="prova-hdr">
-          <span class="prova-name">5ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">5ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge bx">4º Lugar</span>
         </div>
         <div class="scores">
@@ -907,10 +973,11 @@ footer strong{color:var(--fg)}
         <div class="prova-note">Início desafiador no 2º dia — Guilherme terminou na 4ª posição, atrás de SCS, Osasco e Jaú.</div>
       </div>
 
-      <div class="prova">
+      <div class="prova p3">
         <div class="prova-hdr">
-          <span class="prova-name">6ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">6ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b3">3º Lugar</span>
         </div>
         <div class="scores">
@@ -923,10 +990,11 @@ footer strong{color:var(--fg)}
 
       <span class="period-sep">🌙 Tarde</span>
 
-      <div class="prova">
+      <div class="prova p1">
         <div class="prova-hdr">
-          <span class="prova-name">7ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">7ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b1">1º Lugar 🏆</span>
         </div>
         <div class="scores">
@@ -940,8 +1008,9 @@ footer strong{color:var(--fg)}
 
       <div class="prova">
         <div class="prova-hdr">
-          <span class="prova-name">8ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">8ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge bx">5º Lugar</span>
         </div>
         <div class="scores">
@@ -974,8 +1043,9 @@ footer strong{color:var(--fg)}
 
       <div class="prova">
         <div class="prova-hdr">
-          <span class="prova-name">9ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">9ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge bx">4º Lugar</span>
         </div>
         <div class="scores">
@@ -987,10 +1057,11 @@ footer strong{color:var(--fg)}
         <div class="prova-note">Adversários em alta nesse dia — Mooca ficou 64 pts atrás do grupo líder.</div>
       </div>
 
-      <div class="prova">
+      <div class="prova p3">
         <div class="prova-hdr">
-          <span class="prova-name">10ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">10ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b3">3º Lugar</span>
         </div>
         <div class="scores">
@@ -1005,8 +1076,9 @@ footer strong{color:var(--fg)}
 
       <div class="prova">
         <div class="prova-hdr">
-          <span class="prova-name">11ª Prova</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">11ª Prova</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge bx">4º Lugar</span>
         </div>
         <div class="scores">
@@ -1017,10 +1089,11 @@ footer strong{color:var(--fg)}
         </div>
       </div>
 
-      <div class="prova">
+      <div class="prova p3">
         <div class="prova-hdr">
-          <span class="prova-name">12ª Prova · Final</span>
-          <span class="prova-time">⏱️ 60 min · 14 JAMs</span>
+          <span class="prova-num">12ª Prova · Final</span>
+          <span class="prova-dot">·</span>
+          <span class="prova-time-tag">⏱️ 60 min · 14 JAMs</span>
           <span class="badge b3">3º Lugar</span>
         </div>
         <div class="scores">
@@ -1401,6 +1474,17 @@ function showDay(n,btn){
 function lb(src){document.getElementById('lbimg').src=src;document.getElementById('lbx').classList.add('open')}
 function closeLb(){document.getElementById('lbx').classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* ── THEME TOGGLE ── */
+(function(){
+  var saved=localStorage.getItem('theme');
+  if(saved==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='☀️'}
+})();
+function toggleTheme(){
+  var isLight=document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent=isLight?'☀️':'🌙';
+  localStorage.setItem('theme',isLight?'light':'dark');
+}
 </script>
 </body>
 </html>
